@@ -1,1 +1,217 @@
-q
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>GränsDeal – prisjämförelse & inköpslista</title>
+<script src="https://felixsorenson-crypto.github.io/Smart-Platform/config.js"></script>
+<script>window.SMART_PLATFORM_APP_ID = "gransdeal";</script>
+<style>
+:root{--bg:#0e141d;--panel:#172231;--panel2:#202e40;--line:#2b3b50;--text:#eef4fb;--muted:#9aabc0;--green:#42d392;--red:#ff7777;--blue:#79b8ff;--radius:17px}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101a27 0,#0e141d 320px);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;font-weight:650;background:var(--green);color:#082116}
+button.secondary{background:#29394d;color:var(--text);border:1px solid var(--line)}button.danger{background:#482a32;color:#ffc2c2}button.small{padding:7px 10px;font-size:13px}
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#101a27;color:var(--text);outline:none}input:focus,select:focus{border-color:var(--blue)}
+header{max-width:1180px;margin:auto;padding:22px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#45d89a,#168b70);display:grid;place-items:center;color:#06251b;font-size:23px;font-weight:900}.brand h1{font-size:23px;margin:0;letter-spacing:-.7px}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}
+.account{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.account span{font-size:12px;color:var(--muted)}
+main{max-width:1180px;margin:auto;padding:12px 18px 55px}.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 16px}.tab{white-space:nowrap;background:#1a2635;color:#b8c7d8;border:1px solid var(--line);padding:10px 14px;border-radius:12px}.tab.active{background:#294637;color:#a8f3ce;border-color:#39795a}
+.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,#192535,#15202d);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}.span12{grid-column:span 12}.span8{grid-column:span 8}.span7{grid-column:span 7}.span6{grid-column:span 6}.span5{grid-column:span 5}.span4{grid-column:span 4}
+h2{font-size:19px;margin:0 0 4px;letter-spacing:-.3px}h3{font-size:15px;margin:0 0 10px}.sub{color:var(--muted);font-size:13px;margin:0 0 14px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:13px;background:#111b28;border:1px solid var(--line);border-radius:13px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:22px;letter-spacing:-.6px}.green{color:var(--green)}.muted{color:var(--muted)}.red{color:var(--red)}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:660px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #29384a;font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}td strong{font-size:14px}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#25384a;color:#c5d8ea;font-size:11px}.pill.good{background:#173c30;color:#8ce7bb}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;color:var(--muted)}.field.full{grid-column:1/-1}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #3a4b60;border-radius:13px}
+.productname{font-weight:700}.meta{font-size:11px;color:var(--muted)}.price{font-variant-numeric:tabular-nums;font-weight:700}.checkrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #29384a}.checkrow input{width:19px;height:19px;accent-color:var(--green)}.checkrow.done .productname{text-decoration:line-through;color:#8190a2}.qty{width:70px;padding:7px}.bar{height:8px;border-radius:20px;background:#263648;overflow:hidden}.bar>i{display:block;height:100%;background:var(--green)}
+.note{padding:12px 14px;background:#172b3b;border:1px solid #29465b;border-radius:12px;color:#bfd6e9;font-size:12px}.warning{background:#352b1b;border-color:#66502a;color:#f1d8a2}
+footer{max-width:1180px;margin:auto;padding:0 18px 28px;color:#718197;font-size:11px}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.open{display:flex}.modalbox{width:min(520px,100%);background:#182434;border:1px solid var(--line);border-radius:18px;padding:20px;max-height:90vh;overflow:auto}.modalbox h2{margin-bottom:14px}
+@media(max-width:760px){.span8,.span7,.span6,.span5,.span4{grid-column:span 12}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}header{align-items:flex-start}.account{width:100%}.brand h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">G</div><div><h1>GränsDeal</h1><p>Jämför literpris. Planera inköpen. Räkna hem resan.</p></div></div>
+ <div class="account"><span id="accountStatus">Gästläge · sparas på denna enhet</span><button class="secondary small" id="accountBtn">Logga in</button></div>
+</header>
+<main>
+ <nav class="tabs">
+  <button class="tab active" data-view="compare">Prisjämförelse</button>
+  <button class="tab" data-view="basket">Inköpslista</button>
+  <button class="tab" data-view="trip">Resekalkylator</button>
+  <button class="tab" data-view="manage">Produkter & priser</button>
+ </nav>
+
+ <section class="view active" id="compare">
+  <div class="grid">
+   <div class="card span12">
+    <div class="row"><div><h2>Hitta de bästa prisskillnaderna</h2><p class="sub">Alla jämförelser och topplistor baseras på kronor per liter.</p></div><button id="addProductTop">＋ Lägg till produkt</button></div>
+    <div class="formgrid">
+     <div class="field"><label>Sök produkt</label><input id="search" placeholder="Sök namn, märke eller kategori…"></div>
+     <div class="field"><label>Sortera efter</label><select id="sort"><option value="pct">Störst skillnad (%)</option><option value="liter">Störst skillnad (kr/l)</option><option value="saving">Störst besparing per förpackning</option><option value="name">Produktnamn</option></select></div>
+    </div>
+   </div>
+   <div class="card span12">
+    <div class="stats">
+     <div class="stat"><small>Produkter i jämförelsen</small><strong id="productCount">0</strong></div>
+     <div class="stat"><small>Prisjämförelser</small><strong id="comparisonCount">0</strong></div>
+     <div class="stat"><small>Största prisskillnad</small><strong class="green" id="bestSaving">–</strong></div>
+    </div>
+   </div>
+   <div class="card span12">
+    <div class="row"><h3>Prisjämförelse</h3><span class="pill">Systembolaget · BorderShop · Calle</span></div>
+    <div class="tablewrap" id="comparisonTable"></div>
+   </div>
+   <div class="card span12"><div class="note">Prisdata i denna första version är exempeldata och manuellt inmatade uppgifter – inte livepriser. Vi kopplar på automatisk prisinsamling när fungerande och tillåtna datakällor har verifierats. Kontrollera alltid aktuellt pris hos butiken.</div></div>
+  </div>
+ </section>
+
+ <section class="view" id="basket">
+  <div class="grid">
+   <div class="card span8">
+    <div class="row"><div><h2>Min inköpslista</h2><p class="sub">Lägg till produkter från prisjämförelsen och bocka av dem när de är köpta.</p></div><button class="secondary small" id="clearChecked">Rensa köpta</button></div>
+    <div id="basketItems"></div>
+   </div>
+   <div class="card span4">
+    <h3>Inköpsöversikt</h3>
+    <div class="stats" style="grid-template-columns:1fr 1fr">
+     <div class="stat"><small>Planerad kostnad</small><strong id="plannedCost">0 kr</strong></div>
+     <div class="stat"><small>Jämförpris</small><strong id="referenceCost">0 kr</strong></div>
+     <div class="stat"><small>Beräknad besparing</small><strong class="green" id="plannedSaving">0 kr</strong></div>
+     <div class="stat"><small>Kvar att köpa</small><strong id="remainingCount">0</strong></div>
+    </div>
+    <div style="height:14px"></div><div class="bar"><i id="progressBar" style="width:0%"></i></div><p class="meta" id="progressText">0 % inköpt</p>
+    <div class="note">Kostnaden baseras på lägsta registrerade gränshandelspris. Besparingen jämförs med Systembolagets registrerade pris. Köpta rader kan justeras till faktiskt pris i produktlistan.</div>
+   </div>
+  </div>
+ </section>
+
+ <section class="view" id="trip">
+  <div class="grid">
+   <div class="card span7">
+    <h2>Räkna på resan</h2><p class="sub">Ange körsträcka tur och retur och dina kostnader.</p>
+    <div class="formgrid">
+     <div class="field"><label>Körsträcka tur och retur (km)</label><input type="number" id="distance" value="300" min="0"></div>
+     <div class="field"><label>Förbrukning (liter/mil)</label><input type="number" id="consumption" value="0.75" min="0" step="0.01"></div>
+     <div class="field"><label>Bränslepris (kr/l)</label><input type="number" id="fuelPrice" value="18" min="0" step="0.1"></div>
+     <div class="field"><label>Bro, färja och vägavgifter (kr)</label><input type="number" id="tolls" value="0" min="0"></div>
+     <div class="field"><label>Övriga kostnader (kr)</label><input type="number" id="otherCosts" value="0" min="0"></div>
+     <div class="field"><label>Antal personer att dela kostnaden på</label><input type="number" id="people" value="1" min="1" step="1"></div>
+    </div>
+   </div>
+   <div class="card span5">
+    <h3>Resans kostnad</h3>
+    <div class="stat"><small>Total resekostnad</small><strong id="tripTotal">405 kr</strong></div>
+    <div style="height:9px"></div><div class="row"><span class="muted">Bränsle</span><strong id="fuelCost">405 kr</strong></div>
+    <div class="row"><span class="muted">Övrigt & avgifter</span><strong id="extraCost">0 kr</strong></div>
+    <div class="row"><span class="muted">Kostnad per person</span><strong id="perPerson">405 kr</strong></div>
+    <div style="height:18px"></div><h3>Går resan plus?</h3>
+    <div class="stat"><small>Inköpslistans besparing efter resa</small><strong id="netSaving" class="green">0 kr</strong></div>
+    <p class="meta" id="breakEven">Du behöver spara minst 405 kr på inköpen för att täcka resan.</p>
+   </div>
+   <div class="card span12">
+    <h3>Break-even</h3>
+    <p class="sub">Minsta inköpsbesparing som krävs för att resan ska gå jämnt upp.</p>
+    <div class="stats">
+     <div class="stat"><small>Break-even per person</small><strong id="breakEvenPerson">405 kr</strong></div>
+     <div class="stat"><small>Inköpslistans besparing</small><strong id="basketSavingTrip">0 kr</strong></div>
+     <div class="stat"><small>Netto efter resa</small><strong id="netSavingLarge" class="green">−405 kr</strong></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="view" id="manage">
+  <div class="grid">
+   <div class="card span5">
+    <h2>Lägg till eller uppdatera produkt</h2><p class="sub">Registrera exakt produkt, volym och alkoholhalt. Priset räknas automatiskt om till kr/l.</p>
+    <form id="productForm">
+     <div class="formgrid">
+      <div class="field full"><label>Produktnamn</label><input id="pName" required placeholder="Ex. Exempel Whisky 12 år"></div>
+      <div class="field"><label>Kategori</label><select id="pCategory"><option>Öl</option><option>Vin</option><option>Sprit</option><option>Cider</option><option>Alkoholfritt</option><option>Övrigt</option></select></div>
+      <div class="field"><label>Volym (cl)</label><input id="pVolume" type="number" required min="1" step="1" placeholder="70"></div>
+      <div class="field"><label>Alkoholhalt (%)</label><input id="pAbv" type="number" min="0" max="100" step="0.1" value="40"></div>
+      <div class="field"><label>Varumärke / variant</label><input id="pVariant" placeholder="Valfritt"></div>
+      <div class="field full"><label>Systembolaget – pris (kr)</label><input id="pSystem" type="number" min="0" step="0.01" placeholder="399"></div>
+      <div class="field"><label>BorderShop – pris (kr)</label><input id="pBorder" type="number" min="0" step="0.01" placeholder="249"></div>
+      <div class="field"><label>Calle – pris (kr)</label><input id="pCalle" type="number" min="0" step="0.01" placeholder="259"></div>
+      <div class="field full"><button type="submit">Spara produkt och priser</button></div>
+     </div>
+    </form>
+   </div>
+   <div class="card span7">
+    <div class="row"><div><h2>Registrerade produkter</h2><p class="sub">Redigera genom att lägga in samma produkt igen eller ta bort den.</p></div><span class="pill" id="manageCount">0 produkter</span></div>
+    <div id="manageList"></div>
+   </div>
+   <div class="card span12"><div class="note warning"><strong>Om prisinsamlingen:</strong> En GitHub Pages-sida kan inte pålitligt hämta och skrapa externa butikssidor direkt i webbläsaren. För automatisk uppdatering behöver vi en separat backend/schemalagd insamling och kontroll av respektive butiks villkor. Appen är förberedd med separerad produkt- och prisdata, men visar inte påhittade livepriser.</div></div>
+  </div>
+ </section>
+</main>
+<footer>GränsDeal · Prisjämförelser i kr/l · Kontrollera alltid aktuella priser, sortiment, införselregler och villkor hos respektive aktör.</footer>
+
+<div class="modal" id="accountModal"><div class="modalbox">
+ <div class="row"><h2 id="modalTitle">Smart Platform</h2><button class="secondary small" id="closeModal">Stäng</button></div>
+ <p class="sub" id="modalInfo">Logga in för att synkronisera inköpslistan mellan dina enheter.</p>
+ <div class="field"><label>E-post</label><input id="authEmail" type="email" autocomplete="email"></div>
+ <div style="height:9px"></div><div class="field"><label>Lösenord</label><input id="authPassword" type="password" autocomplete="current-password"></div>
+ <div style="height:13px"></div><div class="actions"><button id="loginBtn">Logga in</button><button class="secondary" id="registerBtn">Skapa konto</button></div>
+ <div style="height:8px"></div><button class="secondary small" id="resetBtn">Glömt lösenord?</button>
+ <p class="meta" id="authMessage"></p>
+ <div class="note">Gästdata sparas lokalt i webbläsaren. När du loggar in synkroniseras GränsDeals inköpslista och egna produktuppgifter med ditt Smart Platform-konto.</div>
+</div></div>
+
+<script>
+const APP_ID="gransdeal", DATA_KEY="gransdealDataV1", LOCAL_KEY="gransdeal_guest_v1";
+const merchants=["Systembolaget","BorderShop","Calle"];
+const demoProducts=[
+ {id:"whisky-demo",name:"Exempel Whisky 12 år",category:"Sprit",volumeCl:70,abv:40,variant:"Exempelprodukt",prices:{Systembolaget:399,BorderShop:249,Calle:259}},
+ {id:"vodka-demo",name:"Exempel Vodka",category:"Sprit",volumeCl:100,abv:40,variant:"Exempelprodukt",prices:{Systembolaget:269,BorderShop:179,Calle:189}},
+ {id:"wine-demo",name:"Exempel rödvin",category:"Vin",volumeCl:75,abv:13,variant:"Exempelprodukt",prices:{Systembolaget:119,BorderShop:79,Calle:85}},
+ {id:"beer-demo",name:"Exempel lager",category:"Öl",volumeCl:50,abv:5,variant:"Exempelprodukt",prices:{Systembolaget:19.9,BorderShop:11.9,Calle:12.5}}
+];
+const clone=x=>JSON.parse(JSON.stringify(x));
+let state=loadLocal(), platform=null, currentUser=null, saveTimer=null, syncing=false;
+function loadLocal(){try{const x=JSON.parse(localStorage.getItem(LOCAL_KEY));if(x&&Array.isArray(x.products))return x}catch(e){}return {products:clone(demoProducts),basket:[],trip:{distance:300,consumption:.75,fuelPrice:18,tolls:0,otherCosts:0,people:1}}}
+function persistLocal(){localStorage.setItem(LOCAL_KEY,JSON.stringify(state))}
+function money(n){return new Intl.NumberFormat("sv-SE",{style:"currency",currency:"SEK",maximumFractionDigits:0}).format(Number(n)||0)}
+function num(n){return Number(n)||0}
+function literPrice(price,cl){return cl>0&&price!=null?num(price)/(cl/100):null}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function productStats(p){const sb=p.prices?.Systembolaget;const foreign=merchants.slice(1).map(m=>({merchant:m,price:p.prices?.[m],lp:literPrice(p.prices?.[m],p.volumeCl)})).filter(x=>x.price!=null&&sb!=null);if(!foreign.length)return null;const best=foreign.sort((a,b)=>a.lp-b.lp)[0],sbLP=literPrice(sb,p.volumeCl);return {...best,sbLP,diff:sbLP-best.lp,pct:(sbLP-best.lp)/sbLP*100,packSaving:(sb-best.price)}}
+function renderCompare(){const q=document.getElementById("search").value.toLowerCase(),sort=document.getElementById("sort").value;let arr=state.products.filter(p=>(p.name+" "+p.category+" "+(p.variant||"")).toLowerCase().includes(q)).map(p=>({p,s:productStats(p)})).filter(x=>x.s);arr.sort((a,b)=>sort==="liter"?b.s.diff-a.s.diff:sort==="saving"?b.s.packSaving-a.s.packSaving:sort==="name"?a.p.name.localeCompare(b.p.name):b.s.pct-a.s.pct);
+document.getElementById("productCount").textContent=state.products.length;document.getElementById("comparisonCount").textContent=arr.length;document.getElementById("bestSaving").textContent=arr.length?arr[0].s.pct.toFixed(1).replace(".",",")+" %":"–";
+document.getElementById("comparisonTable").innerHTML=arr.length?`<table><thead><tr><th>Produkt</th><th>Volym</th><th>Systembolaget</th><th>BorderShop</th><th>Calle</th><th>Bäst kr/l</th><th>Skillnad</th><th></th></tr></thead><tbody>${arr.map(({p,s})=>{const prices=merchants.map(m=>p.prices?.[m]!=null?`${money(p.prices[m])}<div class="meta">${literPrice(p.prices[m],p.volumeCl).toFixed(2)} kr/l</div>`:"<span class='muted'>–</span>");return `<tr><td><div class="productname">${esc(p.name)}</div><div class="meta">${esc(p.category)} · ${num(p.abv)} %</div></td><td>${p.volumeCl} cl</td><td>${prices[0]}</td><td>${prices[1]}</td><td>${prices[2]}</td><td><strong class="green">${s.lp.toFixed(2)} kr/l</strong><div class="meta">${esc(s.merchant)}</div></td><td><strong class="green">${s.pct.toFixed(1).replace(".",",")}%</strong><div class="meta">${s.diff.toFixed(2)} kr/l</div></td><td><button class="small" onclick="addToBasket('${p.id}')">＋ Lista</button></td></tr>`}).join("")}</tbody></table>`:`<div class="empty">Inga jämförbara produkter ännu. Lägg in samma produkt med pris från Systembolaget och minst en gränshandlare.</div>`}
+function addToBasket(id){const p=state.products.find(x=>x.id===id);if(!p)return;let row=state.basket.find(x=>x.productId===id);if(row)row.qty++;else state.basket.push({id:"b"+Date.now()+Math.random().toString(16).slice(2),productId:id,qty:1,checked:false});changed();showView("basket")}
+function basketNumbers(){let plan=0,ref=0,remaining=0;for(const r of state.basket){const p=state.products.find(x=>x.id===r.productId);if(!p)continue;const s=productStats(p),best=s?.price??0;plan+=best*r.qty;ref+=(p.prices?.Systembolaget??0)*r.qty;if(!r.checked)remaining+=r.qty}return {plan,ref,saving:ref-plan,remaining}}
+function renderBasket(){const el=document.getElementById("basketItems");if(!state.basket.length)el.innerHTML='<div class="empty">Din inköpslista är tom. Lägg till produkter från prisjämförelsen.</div>';else el.innerHTML=state.basket.map(r=>{const p=state.products.find(x=>x.id===r.productId);if(!p)return "";const s=productStats(p);return `<div class="checkrow ${r.checked?"done":""}"><input type="checkbox" ${r.checked?"checked":""} onchange="toggleBought('${r.id}',this.checked)"><div style="flex:1;min-width:0"><div class="productname">${esc(p.name)}</div><div class="meta">${p.volumeCl} cl · ${s?esc(s.merchant):"pris saknas"} · ${s?s.lp.toFixed(2)+" kr/l":"–"}</div></div><input class="qty" type="number" min="1" value="${r.qty}" onchange="changeQty('${r.id}',this.value)"><strong>${money((s?.price??0)*r.qty)}</strong><button class="danger small" onclick="removeBasket('${r.id}')">×</button></div>`}).join("");
+const n=basketNumbers(),pct=state.basket.length?state.basket.filter(x=>x.checked).length/state.basket.length*100:0;document.getElementById("plannedCost").textContent=money(n.plan);document.getElementById("referenceCost").textContent=money(n.ref);document.getElementById("plannedSaving").textContent=money(n.saving);document.getElementById("remainingCount").textContent=n.remaining;document.getElementById("progressBar").style.width=pct+"%";document.getElementById("progressText").textContent=Math.round(pct)+" % av raderna avbockade"}
+function toggleBought(id,v){const r=state.basket.find(x=>x.id===id);if(r)r.checked=v;changed()}function changeQty(id,v){const r=state.basket.find(x=>x.id===id);if(r)r.qty=Math.max(1,Math.floor(num(v)||1));changed()}function removeBasket(id){state.basket=state.basket.filter(x=>x.id!==id);changed()}
+function renderTrip(){const t=state.trip,km=num(t.distance),fuel=km/10*num(t.consumption)*num(t.fuelPrice),extras=num(t.tolls)+num(t.otherCosts),total=fuel+extras,per=total/Math.max(1,num(t.people)),saving=basketNumbers().saving,net=saving-total;document.getElementById("tripTotal").textContent=money(total);document.getElementById("fuelCost").textContent=money(fuel);document.getElementById("extraCost").textContent=money(extras);document.getElementById("perPerson").textContent=money(per);document.getElementById("netSaving").textContent=money(net);document.getElementById("netSavingLarge").textContent=money(net);document.getElementById("netSaving").className=net>=0?"green":"red";document.getElementById("netSavingLarge").className=net>=0?"green":"red";document.getElementById("breakEven").textContent=saving>=total?"Resan täcks av den beräknade besparingen.":"Du behöver spara ytterligare "+money(total-saving)+" för att täcka resan.";document.getElementById("breakEvenPerson").textContent=money(per);document.getElementById("basketSavingTrip").textContent=money(saving)}
+function renderManage(){document.getElementById("manageCount").textContent=state.products.length+" produkter";document.getElementById("manageList").innerHTML=state.products.length?state.products.map(p=>`<div class="checkrow"><div style="flex:1"><div class="productname">${esc(p.name)}</div><div class="meta">${p.volumeCl} cl · ${esc(p.category)} · SB ${p.prices?.Systembolaget??"–"} kr · Border ${p.prices?.BorderShop??"–"} kr · Calle ${p.prices?.Calle??"–"} kr</div></div><button class="danger small" onclick="deleteProduct('${p.id}')">Ta bort</button></div>`).join(""):'<div class="empty">Inga produkter registrerade.</div>'}
+function deleteProduct(id){state.products=state.products.filter(p=>p.id!==id);state.basket=state.basket.filter(r=>r.productId!==id);changed()}
+function changed(){persistLocal();renderAll();scheduleCloudSave()}
+function renderAll(){renderCompare();renderBasket();renderTrip();renderManage()}
+function showView(id){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.view===id))}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.getElementById("search").addEventListener("input",renderCompare);document.getElementById("sort").addEventListener("change",renderCompare);
+document.getElementById("addProductTop").onclick=()=>showView("manage");
+document.getElementById("productForm").addEventListener("submit",e=>{e.preventDefault();const name=document.getElementById("pName").value.trim(),vol=num(document.getElementById("pVolume").value);if(!name||!vol)return;const norm=name.toLowerCase()+"|"+vol+"|"+num(document.getElementById("pAbv").value);let p=state.products.find(x=>(x.name.toLowerCase()+"|"+x.volumeCl+"|"+num(x.abv))===norm);if(!p){p={id:"p"+Date.now(),name,category:document.getElementById("pCategory").value,volumeCl:vol,abv:num(document.getElementById("pAbv").value),variant:document.getElementById("pVariant").value,prices:{}};state.products.push(p)}else{p.name=name;p.category=document.getElementById("pCategory").value;p.variant=document.getElementById("pVariant").value}
+for(const [m,id] of [["Systembolaget","pSystem"],["BorderShop","pBorder"],["Calle","pCalle"]]){const v=document.getElementById(id).value;if(v!=="")p.prices[m]=num(v)}e.target.reset();document.getElementById("pAbv").value=40;changed();showView("compare")});
+document.getElementById("clearChecked").onclick=()=>{state.basket=state.basket.filter(x=>!x.checked);changed()};
+["distance","consumption","fuelPrice","tolls","otherCosts","people"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{state.trip[id]=num(document.getElementById(id).value);persistLocal();renderTrip();scheduleCloudSave()}));
+function fillTrip(){for(const id of ["distance","consumption","fuelPrice","tolls","otherCosts","people"])document.getElementById(id).value=state.trip[id]??0}
+document.getElementById("accountBtn").onclick=()=>{if(currentUser){logout()}else openAuth()};
+function openAuth(){document.getElementById("accountModal").classList.add("open");document.getElementById("authMessage").textContent=""}
+document.getElementById("closeModal").onclick=()=>document.getElementById("accountModal").classList.remove("open");
+async function initPlatform(){try{const mod=await import("https://felixsorenson-crypto.github.io/Smart-Platform/smart-platform.js");platform=mod.SmartPlatform||window.SmartPlatform;if(!platform)throw Error("Smart Platform kunde inte initieras");const {data}=await platform.supabase.auth.getSession();if(data?.session){currentUser=data.session.user;await loadCloud()}platform.supabase.auth.onAuthStateChange(async(_event,session)=>{currentUser=session?.user||null;updateAccount();if(currentUser)await loadCloud()});updateAccount()}catch(e){console.warn("Smart Platform ej tillgänglig:",e);document.getElementById("accountStatus").textContent="Gästläge · kontot kunde inte anslutas"}}
+function updateAccount(){document.getElementById("accountStatus").textContent=currentUser?"Inloggad: "+(currentUser.email||"Smart Platform"):"Gästläge · sparas på denna enhet";document.getElementById("accountBtn").textContent=currentUser?"Logga ut":"Logga in"}
+async function loadCloud(){if(!platform||!currentUser||syncing)return;syncing=true;try{let result;if(platform.data?.getWithMeta)result=await platform.data.getWithMeta(DATA_KEY);else if(platform.data?.get)result=await platform.data.get(DATA_KEY);let cloud=result?.data??result;if(cloud&&Array.isArray(cloud.products)){state=cloud;persistLocal();renderAll()}else{await saveCloudNow()}}catch(e){console.warn("Kunde inte läsa molndata",e)}finally{syncing=false}}
+async function saveCloudNow(){if(!platform||!currentUser||syncing)return;try{if(platform.data?.setWithMeta)await platform.data.setWithMeta(DATA_KEY,state);else if(platform.data?.set)await platform.data.set(DATA_KEY,state)}catch(e){console.warn("Molnsparning misslyckades",e)}}
+function scheduleCloudSave(){if(!currentUser||syncing)return;clearTimeout(saveTimer);saveTimer=setTimeout(saveCloudNow,700)}
+async function authAction(kind){const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value,msg=document.getElementById("authMessage");if(!platform){msg.textContent="Smart Platform kunde inte laddas. Kontrollera anslutningen och försök igen.";return}if(!email){msg.textContent="Ange e-postadress.";return}try{let r;if(kind==="login")r=await platform.supabase.auth.signInWithPassword({email,password});if(kind==="register")r=await platform.supabase.auth.signUp({email,password});if(kind==="reset")r=await platform.supabase.auth.resetPasswordForEmail(email);if(r?.error)throw r.error;msg.textContent=kind==="reset"?"Om adressen är registrerad skickas instruktioner för återställning.":"Klart. Kontot behandlas…";if(kind!=="reset"&&r?.data?.user&&!r?.data?.session)msg.textContent="Kontot skapades. Kontrollera e-posten om verifiering krävs."}catch(e){msg.textContent=e.message||"Något gick fel."}}
+document.getElementById("loginBtn").onclick=()=>authAction("login");document.getElementById("registerBtn").onclick=()=>authAction("register");document.getElementById("resetBtn").onclick=()=>authAction("reset");
+async function logout(){try{await platform?.supabase.auth.signOut()}catch(e){}currentUser=null;updateAccount()}
+renderAll();fillTrip();initPlatform();
+</script>
+</body>
+</html>
